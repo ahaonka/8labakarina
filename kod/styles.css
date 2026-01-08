@@ -1,0 +1,216 @@
+/* ============================================================
+   1. ШРИФТИ ТА БАЗОВІ НАЛАШТУВАННЯ
+   ============================================================ */
+html {
+    font-size: 16px; 
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    background-color: #f0f8ff; /* AliceBlue */
+    font-family: "Times New Roman", Times, serif; 
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #5b7c8c; /* Темно-пастельний блакитний замість чорного тексту */
+}
+
+/* ============================================================
+   2. ШАПКА ТА НАВІГАЦІЯ
+   ============================================================ */
+.header {
+    width: 100%;
+    max-width: 1195px;
+    height: 40px; 
+    border: 1px solid #b8d8e6; 
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    background: #ffe4e1; 
+    position: relative;
+}
+
+.logo {
+    position: absolute;
+    left: 10px;
+    top: 2px;
+}
+
+.logo img { height: 35px; width: auto; }
+
+.title { margin-left: 60px; }
+.name { font-family: 'AccentFont', sans-serif; font-size: 1.4rem; color: #5b7c8c; }
+
+.nav {
+    width: 100%;
+    max-width: 1100px;
+    height: 30px;
+    border: 1px solid #ffc0cb; 
+    margin: 5px 0;
+    background: #e0f2fe; 
+    position: sticky;
+    top: 0; 
+    z-index: 100;
+    display: flex;
+    align-items: center;
+}
+
+.main-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    padding-left: 10px;
+}
+
+.main-menu a {
+    text-decoration: none;
+    color: #5b7c8c; 
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.main-menu a:hover { color: #ff8da1; }
+
+/* ============================================================
+   3. ОСНОВНИЙ КОНТЕНТ (РАМОЧКИ ТА СКРОЛ)
+   ============================================================ */
+.content-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 1195px;
+    height: 852px; 
+    position: relative; 
+    margin: 10px 0;
+}
+
+main {
+    flex: 0 0 705px;
+    height: 852px;
+    border: 2px solid #ffb6c1; 
+    border-radius: 60px;
+    background-color: #ffffff;
+    padding: 40px;
+    z-index: 2; 
+    position: relative;
+    overflow-y: auto;
+}
+
+aside {
+    flex: 1;
+    height: 852px;
+    border: 2px solid #add8e6; 
+    border-radius: 60px;
+    background-color: #f5fcff; 
+    z-index: 1; 
+    margin-left: -90px; 
+    padding: 40px 40px 40px 110px; 
+    position: relative;
+    overflow-y: auto;
+}
+
+main p, aside p {
+    line-height: 1.6;
+    font-size: 1.1rem;
+    text-align: justify;
+    margin-bottom: 1.2rem;
+    color: #6a8a9a; /* М'який синьо-сірий замість чорного */
+}
+
+main img {
+    width: 100%;
+    border-radius: 40px;
+    margin-bottom: 30px;
+    border: 1px solid #ffccd5; 
+    display: block;
+    transition: transform 0.4s;
+}
+
+main img:hover { transform: scale(1.02); }
+
+.img-desc { font-style: italic; color: #9abecf; margin-top: 15px; }
+
+/* ============================================================
+   4. СТИЛІЗАЦІЯ ПОВЗУНКІВ
+   ============================================================ */
+main::-webkit-scrollbar, aside::-webkit-scrollbar {
+    width: 8px;
+}
+main::-webkit-scrollbar-track, aside::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 60px 0;
+}
+main::-webkit-scrollbar-thumb {
+    background: #ffc0cb; 
+    border-radius: 10px;
+}
+aside::-webkit-scrollbar-thumb {
+    background: #add8e6; 
+    border-radius: 10px;
+}
+
+/* ============================================================
+   5. АДАПТИВНІСТЬ
+   ============================================================ */
+@media screen and (max-width: 850px) {
+    body { padding: 0 10px; }
+
+    .header { 
+        height: auto; 
+        flex-direction: column; 
+        padding: 10px; 
+        text-align: center; 
+        border-color: #b8d8e6;
+    }
+    
+    .logo { position: static; margin-bottom: 5px; }
+    .title { margin-left: 0; }
+    .desc { display: none; }
+
+    .nav { height: auto; border-color: #ffc0cb; }
+    .main-menu { justify-content: center; gap: 15px; flex-wrap: wrap; padding: 5px; }
+
+    .content-wrapper {
+        flex-direction: column;
+        height: auto;
+    }
+
+    main, aside {
+        flex: none;
+        width: 100%;
+        height: auto; 
+        margin-left: 0; 
+        border-radius: 30px;
+        padding: 25px;
+        overflow-y: visible;
+    }
+
+    aside { order: 1; margin-bottom: 15px; }
+    main { order: 2; }
+}
+
+footer {
+    width: 100%;
+    max-width: 1195px;
+    min-height: 40px;
+    border: 1px solid #ffb6c1; 
+    background: #e0f2fe; 
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+    font-size: 14px;
+    margin-top: 10px;
+    padding: 10px;
+    flex-wrap: wrap;
+    color: #5b7c8c; /* Текст футера теж не чорний */
+}
